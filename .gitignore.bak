@@ -1,0 +1,5 @@
+# ignore theses files
+*.html.bak
+*.css.bak
+# ignore theses folders
+node_modules/
