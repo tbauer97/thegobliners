@@ -1,4 +1,435 @@
+@import url("https://fonts.googleapis.com/css2?family=Metamorphous&display=swap");
+
+:root {
+	--heading-font: "Metamorphous", serif;
+	--header-height: 72px;
+	--header-brand-size: 1.5rem;
+	--header-nav-size: 1rem;
+	--header-logo-size: 44px;
+	--social-icon-size: 22px;
+	--social-link-size: 24px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
 body {
+	margin: 0;
+	padding-top: var(--header-height);
 	background-color: #447736;
 	color: white;
+	font-family: Arial, sans-serif;
+	transition: padding-top 0.12s linear;
+}
+
+header {
+	font-family: var(--heading-font);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	width: 100%;
+	height: var(--header-height);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 32px;
+	background-color: #18351a;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+	transition: height 0.12s linear, box-shadow 0.25s ease;
+}
+
+header > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: white;
+	font-size: var(--header-brand-size);
+	font-weight: 700;
+	text-decoration: none;
+	transition: font-size 0.12s linear;
+}
+
+header > a img {
+	width: var(--header-logo-size);
+	height: var(--header-logo-size);
+	object-fit: contain;
+	transition: width 0.12s linear, height 0.12s linear;
+}
+
+nav {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	margin-left: auto;
+}
+
+nav a {
+	color: white;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: var(--header-nav-size);
+	transition: font-size 0.12s linear;
+}
+
+nav a:hover,
+nav a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+#menu-toggle,
+header > label,
+header > label + label {
+	display: none;
+}
+
+main {
+	width: min(1000px, calc(100% - 40px));
+	margin: 0 auto;
+}
+
+main section {
+	min-height: 240px;
+	padding: 48px 0;
+	scroll-margin-top: var(--header-height);
+	transition: scroll-margin-top 0.12s linear;
+}
+
+main h2 {
+	margin-top: 0;
+}
+
+#home {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+}
+
+#home h2 {
+	font-size: clamp(2rem, 8vw, 5rem);
+}
+
+#home p {
+	max-width: 760px;
+}
+
+@media (max-width: 720px) {
+	header {
+		padding: 0 32px;
+	}
+
+	nav {
+		position: fixed;
+		top: 0;
+		right: 0;
+		z-index: 1200;
+		width: min(280px, 82vw);
+		height: 100vh;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		margin-left: 0;
+		padding: 96px 20px 24px;
+		background-color: #18351a;
+		box-shadow: -8px 0 20px rgba(0, 0, 0, 0.3);
+		transform: translateX(100%);
+		visibility: hidden;
+		transition: none;
+	}
+
+	nav a {
+		padding: 16px 8px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+		font-size: 1rem;
+	}
+
+	nav a[aria-label="E-Mail schreiben"],
+	nav a[aria-label="Instagram"] {
+		width: 100%;
+		justify-content: flex-start;
+		padding: 16px 8px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+	}
+
+	header > label:first-of-type {
+		position: fixed;
+		top: 15px;
+		right: 32px;
+		order: 4;
+		z-index: 1300;
+		width: 42px;
+		height: 42px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 6px;
+		padding: 8px;
+		cursor: pointer;
+	}
+
+	header > label:first-of-type span {
+		display: block;
+		width: 26px;
+		height: 3px;
+		margin: 0 auto;
+		background: white;
+		border-radius: 2px;
+		transition: transform 0.25s ease, opacity 0.25s ease;
+	}
+
+	header > label:last-of-type {
+		position: fixed;
+		inset: 0;
+		z-index: 1100;
+		display: block;
+		background: rgba(0, 0, 0, 0.55);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: none;
+	}
+
+	#menu-toggle:checked ~ nav {
+		transform: translateX(0);
+		visibility: visible;
+		transition: transform 0.25s ease;
+	}
+
+	#menu-toggle:checked ~ label:last-of-type {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transition: opacity 0.25s ease;
+	}
+
+	#menu-toggle:checked + label span:nth-child(1) {
+		transform: translateY(9px) rotate(45deg);
+	}
+
+	#menu-toggle:checked + label span:nth-child(2) {
+		opacity: 0;
+	}
+
+	#menu-toggle:checked + label span:nth-child(3) {
+		transform: translateY(-9px) rotate(-45deg);
+	}
+
+	main {
+		width: min(calc(100% - 40px), 1000px);
+	}
+}
+
+h1,
+h2 {
+	font-family: var(--heading-font);
+}
+
+nav a[aria-label="E-Mail schreiben"],
+nav a[aria-label="Instagram"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+}
+
+nav a[aria-label="E-Mail schreiben"] img,
+nav a[aria-label="Instagram"] img,
+nav address img {
+	width: var(--social-icon-size);
+	height: var(--social-icon-size);
+	filter: invert(1);
+	transition: width 0.12s linear, height 0.12s linear;
+}
+
+nav address a {
+	width: var(--social-link-size);
+	height: var(--social-link-size);
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	transition: width 0.12s linear, height 0.12s linear;
+}
+
+nav address a:hover,
+nav address a:focus-visible {
+	opacity: 0.7;
+	text-decoration: none;
+}
+
+header.shrunk {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 720px) {
+	nav address {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 16px;
+		width: 100%;
+		padding: 10px 8px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+	}
+
+	header > label:first-of-type {
+		position: fixed;
+		top: 15px;
+		right: 32px;
+		order: 4;
+		z-index: 1300;
+		width: 42px;
+		height: 42px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 6px;
+		padding: 8px;
+		cursor: pointer;
+	}
+
+	header > label:first-of-type span {
+		position: absolute;
+		left: 50%;
+		width: 26px;
+		height: 3px;
+		margin: 0;
+		transform-origin: center;
+	}
+
+	header > label:first-of-type span:nth-child(1) {
+		top: 12px;
+		transform: translateX(-50%);
+	}
+
+	header > label:first-of-type span:nth-child(2) {
+		top: 19px;
+		transform: translateX(-50%);
+	}
+
+	header > label:first-of-type span:nth-child(3) {
+		top: 26px;
+		transform: translateX(-50%);
+	}
+
+	#menu-toggle:checked + label span:nth-child(1) {
+		top: 19px;
+		transform: translateX(-50%) rotate(45deg);
+	}
+
+	#menu-toggle:checked + label span:nth-child(2) {
+		opacity: 0;
+	}
+
+	#menu-toggle:checked + label span:nth-child(3) {
+		top: 19px;
+		transform: translateX(-50%) rotate(-45deg);
+	}
+
+	header.shrunk,
+header.shrunk > a,
+header.shrunk nav a,
+body:has(header.shrunk),
+body:has(header.shrunk) main section {
+	height: unset;
+	font-size: unset;
+	padding-top: unset;
+	scroll-margin-top: unset;
+}
+
+nav address a {
+	width: 24px;
+	height: 24px;
+}
+
+nav address img {
+	width: 18px;
+	height: 18px;
+}
+
+@media (max-width: 720px) {
+	nav address {
+		gap: 12px;
+		padding: 8px;
+	}
+
+	header > label:first-of-type {
+		gap: 0;
+		position: relative;
+	}
+
+	header > label:first-of-type span {
+		position: absolute;
+		left: 50%;
+		width: 26px;
+		height: 3px;
+		margin: 0;
+		transform-origin: center;
+	}
+
+	header > label:first-of-type span:nth-child(1) {
+		top: 12px;
+		transform: translateX(-50%);
+	}
+
+	header > label:first-of-type span:nth-child(2) {
+		top: 19px;
+		transform: translateX(-50%);
+	}
+
+	header > label:first-of-type span:nth-child(3) {
+		top: 26px;
+		transform: translateX(-50%);
+	}
+
+	#menu-toggle:checked + label span:nth-child(1) {
+		top: 19px;
+		transform: translateX(-50%) rotate(45deg);
+	}
+
+	#menu-toggle:checked + label span:nth-child(2) {
+		opacity: 0;
+	}
+
+	#menu-toggle:checked + label span:nth-child(3) {
+		top: 19px;
+		transform: translateX(-50%) rotate(-45deg);
+	}
+
+	header.shrunk > label:first-of-type {
+		width: 30px;
+		height: 30px;
+		padding: 0;
+	}
+
+	header.shrunk > label:first-of-type span {
+		width: 20px;
+		height: 2px;
+	}
+
+	header.shrunk > label:first-of-type span:nth-child(1) {
+		top: 8px;
+	}
+
+	header.shrunk > label:first-of-type span:nth-child(2) {
+		top: 14px;
+	}
+
+	header.shrunk > label:first-of-type span:nth-child(3) {
+		top: 20px;
+	}
+
+	#menu-toggle:checked + label span:nth-child(1),
+	#menu-toggle:checked + label span:nth-child(3) {
+		top: 14px;
+	}
 }
