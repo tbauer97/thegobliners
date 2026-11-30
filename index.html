@@ -16,11 +16,11 @@
 
 			<input type="checkbox" id="menu-toggle">
 			<label for="menu-toggle" aria-label="Menü öffnen">
-				<span></span>
-				<span></span>
-				<span></span>
+				<img src="icons/list.svg" alt="Menü öffnen">
 			</label>
-			<label for="menu-toggle" aria-label="Menü schließen"></label>
+			<label for="menu-toggle" aria-label="Menü schließen">
+				<img src="icons/x.svg" alt="Menü schließen">
+			</label>
 
 			<nav aria-label="Hauptnavigation">
 				<a href="#band">Band</a>
@@ -36,6 +36,7 @@
 					</a>
 				</address>
 			</nav>
+			<label for="menu-toggle" aria-label="Hintergrund schließen"></label>
 		</header>
 
 		<main>
@@ -99,6 +100,7 @@
 				const logoSize = 44 - (44 * 0.15 * eased);
 				const socialIconSize = 22 - (22 * 0.15 * eased);
 				const socialLinkSize = 24 - (24 * 0.15 * eased);
+				const menuButtonSize = 42 - (42 * 0.15 * eased);
 
 				document.documentElement.style.setProperty("--header-height", `${height}px`);
 				document.documentElement.style.setProperty("--header-brand-size", `${brandSize}rem`);
@@ -106,7 +108,19 @@
 				document.documentElement.style.setProperty("--header-logo-size", `${logoSize}px`);
 				document.documentElement.style.setProperty("--social-icon-size", `${socialIconSize}px`);
 				document.documentElement.style.setProperty("--social-link-size", `${socialLinkSize}px`);
+				document.documentElement.style.setProperty("--menu-button-size", `${menuButtonSize}px`);
 			}, { passive: true });
+
+			const updateLayout = () => {
+				if (window.innerWidth > 960) {
+					// Hier können Sie den Code für Layout-Anpassungen bei größeren Bildschirmen einfügen
+				} else {
+					// Hier können Sie den Code für Layout-Anpassungen bei kleineren Bildschirmen einfügen
+				}
+			};
+
+			window.addEventListener("resize", updateLayout);
+			updateLayout();
 		</script>
 	</body>
 </html>
