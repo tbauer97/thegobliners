@@ -67,6 +67,14 @@ header > a img {
 	transition: width 0.12s linear, height 0.12s linear;
 }
 
+.band-photo {
+	display: block;
+	width: 100%;
+	height: clamp(320px, 42vw,500px);
+	object-fit: cover;
+	object-position: center 35%;
+}
+
 nav {
 	display: flex;
 	align-items: center;
