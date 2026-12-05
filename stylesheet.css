@@ -2,6 +2,8 @@
 
 :root {
 	--heading-font: "Metamorphous", serif;
+	--main-font: "Alegreya Sans", sans-serif;
+	--accent-font: "JMH Typewriter", monospace;
 	--header-height: 72px;
 	--header-brand-size: 1.5rem;
 	--header-nav-size: 1rem;
@@ -28,7 +30,7 @@ body {
 	padding-top: var(--header-height);
 	background-color: var(--body-bg-color);
 	color: white;
-	font-family: Arial, sans-serif;
+	font-family: var(--main-font);
 	transition: padding-top 0.12s linear;
 }
 
@@ -102,36 +104,44 @@ header > label + label {
 	display: none;
 }
 
+p {
+	font-size: 1.1rem;
+	line-height: 1.6;
+}
+
+h1 {
+	font-size: clamp(2rem, 8vw, 4rem);
+	text-align: center;
+	background-color: var(--dark-green);
+	padding: 12px;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
 main {
-	width: min(1000px, calc(100% - 40px));
+	width: 100%;
+	max-width: 1000px;
 	margin: 0 auto;
+	padding-left: 40px;
+	padding-right: 40px;
 }
 
 main section {
+	/*background-color: #00000055;*/
 	min-height: 240px;
-	padding: 48px 0;
+	margin: 48px 0;
 	scroll-margin-top: var(--header-height);
 	transition: scroll-margin-top 0.12s linear;
 }
 
-main h2 {
-	margin-top: 0;
+#home p{
+	font-family: var(--accent-font);
+	text-align: justify;
+	font-size: 1.2em;
+	/*font-style: italic;*/
 }
 
-#home {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	justify-content: center;
-}
 
-#home h2 {
-	font-size: clamp(2rem, 8vw, 5rem);
-}
-
-#home p {
-	max-width: 760px;
-}
 
 @media (max-width: 960px) {
 	header {
