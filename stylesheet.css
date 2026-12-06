@@ -142,10 +142,11 @@ main section {
 
 .gig-table td:first-child {
 	text-align: right;
-	padding-right: 24px;
+	padding-right: 16px;
+	width: 120px;
 }
 
-.gig-table {
+.gig-table td {
 	vertical-align: top;
 }
 
