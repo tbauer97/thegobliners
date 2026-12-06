@@ -15,6 +15,7 @@
 	--menu-bg-color: #183521;
 	--menu-button-size: 42px;
 	--menu-line-size: 26px;
+	--h1-height: 96px;
 }
 
 * {
@@ -71,10 +72,28 @@ header > a img {
 
 .band-photo {
 	display: block;
+	
+	/*height: min(100%, calc(100vh - 20px));*/
+	height: auto;
+	max-height: calc(100vh - var(--header-height) - var(--h1-height));
 	width: 100%;
-	height: clamp(320px, 42vw,500px);
+	/*height: clamp(320px, 42vw,500px);*/
 	object-fit: cover;
 	object-position: center 35%;
+}
+
+h1 {
+	font-size: clamp(1rem, 2.5rem, 7vw);
+	text-align: center;
+	background-color: var(--dark-green);
+	padding: 12px;
+	height: var(--h1-height);
+	display: flex;
+    align-items: center;
+	justify-content: center;
+	margin-top: 0;
+	margin-bottom: 0;
+	text-wrap: nowrap;
 }
 
 nav {
@@ -108,21 +127,12 @@ p {
 	line-height: 1.6;
 }
 
-h1 {
-	font-size: clamp(2rem, 8vw, 4rem);
-	text-align: center;
-	background-color: var(--dark-green);
-	padding: 12px;
-	margin-top: 0;
-	margin-bottom: 0;
-}
-
 main {
 	width: 100%;
 	max-width: 1000px;
 	margin: 0 auto;
-	padding-left: 40px;
-	padding-right: 40px;
+	padding-left: 24px;
+	padding-right: 24px;
 }
 
 main section {
