@@ -128,17 +128,22 @@ main {
 
 main section {
 	/*background-color: #00000055;*/
-	min-height: 240px;
+	/*min-height: 240px;*/
 	margin: 48px 0;
 	scroll-margin-top: var(--header-height);
 	transition: scroll-margin-top 0.12s linear;
 }
 
 #home p{
-	font-family: var(--accent-font);
+	/*font-family: var(--accent-font);*/
 	text-align: justify;
 	font-size: 1.2em;
 	/*font-style: italic;*/
+}
+
+.gig-table td:first-child {
+	text-align: right;
+	padding-right: 24px;
 }
 
 
