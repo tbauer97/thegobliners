@@ -729,9 +729,9 @@ gallery-photo {
 	transform: translateX(4px);
 }
 
-.gallery-dialog-arrow[hidden] {
-	display: flex;
+.gallery-dialog-arrow.is-hidden {
 	visibility: hidden;
+	pointer-events: none;
 }
 
 .gallery-dialog-image {
@@ -741,7 +741,7 @@ gallery-photo {
 	max-height: 90vh;
 	object-fit: contain;
 	border-radius: 6px;
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 700px) {

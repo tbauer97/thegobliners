@@ -257,8 +257,10 @@
 				galleryDialogImage.alt = image.alt;
 				galleryDialogArrows.forEach(button => {
 					const direction = Number(button.dataset.direction);
-					button.hidden = activeGalleryImageIndex + direction < 0
+					const isUnavailable = activeGalleryImageIndex + direction < 0
 						|| activeGalleryImageIndex + direction >= galleryImages.length;
+					button.classList.toggle("is-hidden", isUnavailable);
+					button.disabled = isUnavailable;
 				});
 			};
 
@@ -276,6 +278,19 @@
 				button.addEventListener("click", () => {
 					setGalleryDialogImage(activeGalleryImageIndex + Number(button.dataset.direction));
 				});
+			});
+
+			galleryDialog.addEventListener("keydown", event => {
+				if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+					return;
+				}
+
+				event.preventDefault();
+				const direction = event.key === "ArrowLeft" ? -1 : 1;
+				const nextIndex = activeGalleryImageIndex + direction;
+				if (nextIndex >= 0 && nextIndex < galleryImages.length) {
+					setGalleryDialogImage(nextIndex);
+				}
 			});
 
 			galleryDialogClose.addEventListener("click", () => galleryDialog.close());
