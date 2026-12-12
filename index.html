@@ -4,12 +4,12 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>The Gobliners - Irish Folk!</title>
-		<link rel="icon" type="image/svg+xml" href="logo/goblin-2.svg">
+		<link rel="icon" type="image/svg+xml" href="logo/goblin-2-filled.svg">
 		<link rel="stylesheet" href="stylesheet.css">
 	</head>
 	<body>
 		<header>
-			<a href="#home">
+			<a href="#">
 				<img src="logo/goblin-2.svg" alt="The Gobliners Logo">
 				<span>The Gobliners</span>
 			</a>
@@ -40,27 +40,70 @@
 			<label for="menu-toggle" aria-label="Hintergrund schließen"></label>
 		</header>
 
-		<img class="band-photo" src="img/gobliners-band.jpg" alt="The Gobliners als Band">
+		<img id="start" class="band-photo" src="img/gobliners-band.jpg" alt="The Gobliners als Band">
 		<h1>Irish Folk &amp; Gob'n'Roll</h1>
 		<main>
-			<section id="home">
-				<p>Es ist November 2016. Ein Potsdamer Pub. Auf dem Tisch ein paar Pints und in der	Luft eine Idee, die schon bald darauf von der Kneipe in den Proberaum führt: Zur ersten gemeinsamen Irish Folk-Session.</p>
-				<p>Mittlerweile sind sie zu sechst und halten neben ihren Stimmen ein kleines Arsenal an Instrumenten bereit: Tin Whistle, Cajon und Bodhrán, Geige und Gitarre, Bass und Banjo. Viele Saiten, vielseitige Musik und vor allem: viel Spaß, der dazu da ist, geteilt zu werden. Unter dem Namen The Gobliners trat die Band bisher in und um Potsdam herum auf und kann es kaum erwarten, die Kobolde wieder tanzen zu lassen!</p>
-			</section>
-
 			<section id="gigs">
-				<h2>Aktuelle Auftritte</h2>
-				<p><i>...folgen in Kürze.</i></p>
+				<h2>Kommende Auftritte</h2>
+				<table class="gig-table">
+					<tbody>
+						<tr>
+							<td>Sommer 2027</td>
+							<td>Jubiläumskonzert - 10 Jahre Gobliners</td>
+						</tr>
+					</tbody>
+				</table>
 			</section>
 
 			<section id="about">
 				<h2>Über Uns</h2>
-				<p><i>...folgt in Kürze.</i></p>
+				<p>Es ist November 2016. Ein Potsdamer Pub. Auf dem Tisch ein paar Pints und in der	Luft eine Idee, die schon bald darauf von der Kneipe in den Proberaum führt: Zur ersten gemeinsamen Irish Folk-Session.</p>
+				<p>Mittlerweile sind sie zu sechst und halten neben ihren Stimmen ein kleines Arsenal an Instrumenten bereit: Tin Whistle, Cajon und Bodhrán, Geige und Gitarre, Bass und Banjo. Viele Saiten, vielseitige Musik und vor allem: viel Spaß, der dazu da ist, geteilt zu werden. Unter dem Namen 'The Gobliners' tritt die Band nun seit über 10 Jahren in und um Potsdam herum auf und kann es kaum erwarten, die Kobolde wieder tanzen zu lassen!</p>
+				<p>Neben instrumentalen Jigs & Reels haben sie nicht nur traditionelle Irish Folk-Songs zum Mitsingen im Gepäck, sondern auch 
+					ganz eigene Irish Folk-Versionen bekannter Rock- und Pop-Songs, bei denen kein Fuß stillstehen kann.
+				</p>
 			</section>
 
 			<section id="gallery">
 				<h2>Galerie</h2>
-				<p><i>...folgt in Kürze.</i></p>
+				<div class="gallery-carousel">
+					<button class="gallery-arrow gallery-arrow-previous" type="button" data-direction="-1" aria-label="Vorherige Bilder">
+						<img src="icons/chevron-left.svg" alt="" aria-hidden="true">
+					</button>
+					<div class="gallery-track" tabindex="0" aria-label="Bildergalerie">
+						<gallery-photo src="img/2026-oranienburg.JPEG" place="Oranienburg" year="2026" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-gobliners-2.JPG" place="Beelitz" year="2025" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-lucas-2.JPG" place="Beelitz" year="2025" label="Lucas" position="50% 20%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-svenja.JPG" place="Beelitz" year="2025" label="Svenja" position="50% 25%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-tobi.JPG" place="Beelitz" year="2025" label="Tobi" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-friedrich.JPG" place="Beelitz" year="2025" label="Friedrich" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2025-beelitz-gobliners.JPG" place="Beelitz" year="2025" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2024-marquardt-3.jpg" place="Marquardt" year="2024" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2024-marquardt-4.jpg" place="Marquardt" year="2024" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2024-marquardt-5.jpg" place="Marquardt" year="2024" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2024-marquardt-8.jpg" place="Marquardt" year="2024" position="50% 20%"></gallery-photo>
+						<gallery-photo src="img/2024-marquardt-7.jpg" place="Marquardt" year="2024" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2023-oranienburg.JPG" place="Oranienburg" year="2023" position="50% 40%"></gallery-photo>
+						<gallery-photo src="img/2023-zimmer-16.jpg" place="Zimmer 16" year="2023" position="50% 45%"></gallery-photo>
+					</div>
+					<button class="gallery-arrow gallery-arrow-next" type="button" data-direction="1" aria-label="Nächste Bilder">
+						<img src="icons/chevron-right.svg" alt="" aria-hidden="true">
+					</button>
+				</div>
+				<dialog class="gallery-dialog" aria-label="Vergrößertes Bild">
+					<div class="gallery-dialog-content">
+						<button class="gallery-dialog-arrow gallery-dialog-previous" type="button" data-direction="-1" aria-label="Vorheriges Bild">
+							<img src="icons/chevron-left.svg" alt="" aria-hidden="true">
+						</button>
+						<img class="gallery-dialog-image" src="" alt="">
+						<button class="gallery-dialog-arrow gallery-dialog-next" type="button" data-direction="1" aria-label="Nächstes Bild">
+							<img src="icons/chevron-right.svg" alt="" aria-hidden="true">
+						</button>
+					</div>
+					<button class="gallery-dialog-close" type="button" aria-label="Bild schließen">
+						<img src="icons/x-lg.svg" alt="" aria-hidden="true">
+					</button>
+				</dialog>
 			</section>
 
 			<section id="past-gigs">
@@ -117,8 +160,8 @@
 
 			<section id="contact">
 				<h2>Kontakt</h2>
-				<p>Schreibt uns für Buchungen, Fragen oder einfach nur einen Gruß:</p>
-				<p><a href="mailto:thegobliners.irishfolk@gmail.com">thegobliners.irishfolk@gmail.com</a></p>
+				<p>Schreibt uns für Buchungen, Fragen oder einfach nur einen Gruß eine Nachricht an<br>
+				<a href="mailto:thegobliners.irishfolk@gmail.com">thegobliners.irishfolk@gmail.com</a></p>
 			</section>
 		</main>
 
@@ -134,6 +177,111 @@
 			document.addEventListener("keydown", event => {
 				if (event.key === "Escape") {
 					menuToggle.checked = false;
+				}
+			});
+
+			class GalleryPhoto extends HTMLElement {
+				connectedCallback() {
+					const src = this.getAttribute("src");
+					const place = this.getAttribute("place");
+					const year = this.getAttribute("year");
+					const position = this.getAttribute("position");
+					const label = this.getAttribute("label");
+
+					if (!src || !place || !year || !position) {
+						throw new Error("gallery-photo requires src, place, year, and position attributes.");
+					}
+
+					const description = `The Gobliners beim Auftritt in ${place} ${year}${label ? `: ${label}` : ""}`;
+					const figure = document.createElement("figure");
+					figure.className = "gallery-item";
+
+					const button = document.createElement("button");
+					button.className = "gallery-image-button";
+					button.type = "button";
+					button.setAttribute("aria-label", `Bild vergrößern: ${place} ${year}${label ? `, ${label}` : ""}`);
+
+					const image = document.createElement("img");
+					image.src = src;
+					image.alt = description;
+					image.style.objectPosition = position;
+					button.append(image);
+
+					const caption = document.createElement("figcaption");
+					caption.textContent = `${place} · ${year}${label ? ` · ${label}` : ""}`;
+
+					figure.append(button, caption);
+					this.replaceChildren(figure);
+				}
+			}
+
+			customElements.define("gallery-photo", GalleryPhoto);
+
+			const galleryTrack = document.querySelector(".gallery-track");
+			const galleryArrows = document.querySelectorAll(".gallery-arrow");
+			const galleryDialog = document.querySelector(".gallery-dialog");
+			const galleryDialogImage = galleryDialog.querySelector(".gallery-dialog-image");
+			const galleryDialogClose = galleryDialog.querySelector(".gallery-dialog-close");
+			const galleryDialogArrows = galleryDialog.querySelectorAll(".gallery-dialog-arrow");
+			const galleryImages = [...document.querySelectorAll(".gallery-image-button")];
+			let activeGalleryImageIndex = -1;
+
+			const updateGalleryArrows = () => {
+				const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+				galleryArrows.forEach(button => {
+					button.disabled = button.dataset.direction === "-1"
+						? galleryTrack.scrollLeft <= 1
+						: galleryTrack.scrollLeft >= maxScroll - 1;
+				});
+			};
+
+			galleryArrows.forEach(button => {
+				button.addEventListener("click", () => {
+					const item = galleryTrack.querySelector(".gallery-item");
+					const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
+					galleryTrack.scrollBy({
+						left: (item.getBoundingClientRect().width + gap) * Number(button.dataset.direction),
+						behavior: "smooth"
+					});
+				});
+			});
+
+			galleryTrack.addEventListener("scroll", updateGalleryArrows, { passive: true });
+			window.addEventListener("resize", updateGalleryArrows);
+			updateGalleryArrows();
+
+			const setGalleryDialogImage = index => {
+				activeGalleryImageIndex = index;
+				const image = galleryImages[index].querySelector("img");
+				galleryDialogImage.src = image.src;
+				galleryDialogImage.alt = image.alt;
+				galleryDialogArrows.forEach(button => {
+					const direction = Number(button.dataset.direction);
+					button.hidden = activeGalleryImageIndex + direction < 0
+						|| activeGalleryImageIndex + direction >= galleryImages.length;
+				});
+			};
+
+			galleryImages.forEach((button, index) => {
+				button.addEventListener("click", () => {
+					const scrollPosition = { left: window.scrollX, top: window.scrollY };
+					setGalleryDialogImage(index);
+					galleryDialog.showModal();
+					galleryDialogClose.focus({ preventScroll: true });
+					window.scrollTo({ ...scrollPosition, behavior: "instant" });
+				});
+			});
+
+			galleryDialogArrows.forEach(button => {
+				button.addEventListener("click", () => {
+					setGalleryDialogImage(activeGalleryImageIndex + Number(button.dataset.direction));
+				});
+			});
+
+			galleryDialogClose.addEventListener("click", () => galleryDialog.close());
+			galleryDialog.addEventListener("click", event => {
+				if (event.target === galleryDialog) {
+					galleryDialog.close();
 				}
 			});
 
